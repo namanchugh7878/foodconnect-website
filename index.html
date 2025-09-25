@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodConnect - Zero Food Waste Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #2d5a27;
+        }
+
+        .logo::before {
+            content: "🍽️";
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ff6b35;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: #2d5a27;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            color: #666;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .user-type-btn {
+            background: linear-gradient(135deg, #2d5a27 0%, #4a7c59 100%);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(45, 90, 39, 0.3);
+            min-width: 200px;
+        }
+
+        .user-type-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(45, 90, 39, 0.4);
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+        }
+
+        .user-type-btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* Dashboard Sections */
+        .dashboard {
+            display: none;
+            min-height: 100vh;
+            padding: 100px 0 50px;
+            background: white;
+        }
+
+        .dashboard.active {
+            display: block;
+        }
+
+        .dashboard-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .dashboard-header h2 {
+            font-size: 2.5rem;
+            color: #2d5a27;
+            margin-bottom: 1rem;
+        }
+
+        .dashboard-header p {
+            font-size: 1.2rem;
+            color: #666;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: #ff6b35;
+        }
+
+        .feature-card h3 {
+            color: #2d5a27;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .feature-card p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 107, 53, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #2d5a27 0%, #4a7c59 100%);
+        }
+
+        .btn-secondary:hover {
+            box-shadow: 0 8px 20px rgba(45, 90, 39, 0.4);
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 100px;
+            left: 20px;
+            background: rgba(45, 90, 39, 0.9);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 107, 53, 0.9);
+            transform: translateX(-3px);
+        }
+
+        /* Customer App Styles */
+        .search-bar {
+            margin-bottom: 1.5rem;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 20px;
+            border: 2px solid #ddd;
+            border-radius: 25px;
+            font-size: 1rem;
+            background: white;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #ff6b35;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 2rem;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            padding: 8px 20px;
+            border: 2px solid #2d5a27;
+            background: white;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: #2d5a27;
+            color: white;
+        }
+
+        .food-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .food-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .food-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .food-image {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .food-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .food-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #4caf50;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .food-badge.non-veg {
+            background: #f44336;
+        }
+
+        .food-info {
+            padding: 1.5rem;
+        }
+
+        .food-info h3 {
+            color: #2d5a27;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .food-name {
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .price-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .original-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        .discounted-price {
+            color: #ff6b35;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        .discount {
+            background: #4caf50;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .food-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .expires {
+            color: #f44336;
+        }
+
+        /* Food Details */
+        .food-detail-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .food-detail-image {
+            height: 300px;
+            overflow: hidden;
+        }
+
+        .food-detail-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .food-detail-info {
+            padding: 2rem;
+        }
+
+        .food-detail-info h2 {
+            color: #2d5a27;
+            margin-bottom: 0.5rem;
+        }
+
+        .food-detail-info h3 {
+            color: #666;
+            margin-bottom: 1rem;
+            font-weight: 400;
+        }
+
+        .detail-price-row {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 2rem;
+        }
+
+        .detail-price-row .original-price {
+            font-size: 1.1rem;
+        }
+
+        .detail-price-row .discounted-price {
+            font-size: 2rem;
+        }
+
+        .detail-options {
+            margin-bottom: 2rem;
+        }
+
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-bottom: 1rem;
+        }
+
+        .checkbox-container input {
+            margin-right: 10px;
+            transform: scale(1.2);
+        }
+
+        .add-to-cart-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 25px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .add-to-cart-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 107, 53, 0.4);
+        }
+
+        /* Order Tracking */
+        .order-card {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .order-card h3 {
+            color: #2d5a27;
+            margin-bottom: 0.5rem;
+        }
+
+        .order-restaurant {
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .order-progress {
+            margin-bottom: 2rem;
+        }
+
+        .progress-step {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            color: #999;
+        }
+
+        .progress-step.completed {
+            color: #4caf50;
+        }
+
+        .progress-step.active {
+            color: #ff6b35;
+            font-weight: 600;
+        }
+
+        .step-circle {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            background: #ddd;
+            color: white;
+            font-size: 0.8rem;
+        }
+
+        .progress-step.completed .step-circle {
+            background: #4caf50;
+        }
+
+        .progress-step.active .step-circle {
+            background: #ff6b35;
+        }
+
+        .order-options {
+            margin-bottom: 1.5rem;
+        }
+
+        .order-total {
+            text-align: center;
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: #2d5a27;
+        }
+
+        .pay-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #2d5a27 0%, #4a7c59 100%);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 25px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .pay-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(45, 90, 39, 0.4);
+        }
+
+        /* Impact Dashboard */
+        .impact-stats {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .impact-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .impact-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #ff6b35;
+            margin-bottom: 0.5rem;
+        }
+
+        .impact-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .impact-donation {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .impact-donation h3 {
+            color: #2d5a27;
+            margin-bottom: 1rem;
+        }
+
+        .donation-chart {
+            display: flex;
+            align-items: end;
+            justify-content: center;
+            gap: 10px;
+            height: 100px;
+            margin-bottom: 1rem;
+        }
+
+        .chart-bar {
+            width: 20px;
+            background: linear-gradient(135deg, #4caf50 0%, #2d5a27 100%);
+            border-radius: 10px 10px 0 0;
+            transition: all 0.3s ease;
+        }
+
+        .chart-bar:hover {
+            opacity: 0.8;
+        }
+
+        .environmental-impact h4 {
+            color: #2d5a27;
+            margin-bottom: 1rem;
+        }
+
+        .environmental-impact p {
+            margin-bottom: 0.5rem;
+            color: #666;
+        }
+
+        /* Stats Section */
+        .stats {
+            background: #2d5a27;
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: #ff6b35;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            font-size: 1.1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-content p {
+                font-size: 1.1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .user-type-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .back-btn {
+                top: 80px;
+                left: 10px;
+                padding: 8px 15px;
+                font-size: 0.9rem;
+            }
+
+            .dashboard-header h2 {
+                font-size: 2rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .impact-row {
+                grid-template-columns: 1fr 1fr;
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .feature-card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">FoodConnect</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#impact">Impact</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>FoodConnect</h1>
+                <p>India's first comprehensive platform that saves surplus food from waste, sells it at low cost, donates it to needy, and recycles the rest — building a sustainable food chain.</p>
+                <div class="hero-buttons">
+                    <button class="user-type-btn" onclick="showDashboard('restaurant')">🍽️ I'm a Restaurant</button>
+                    <button class="user-type-btn" onclick="showDashboard('customer')">🛒 I'm a Customer</button>
+                    <button class="user-type-btn" onclick="showDashboard('ngo')">🤝 I'm an NGO</button>
+                    <button class="user-type-btn" onclick="showDashboard('recycler')">♻️ I'm a Recycler</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Restaurant Dashboard -->
+    <section id="restaurant-dashboard" class="dashboard">
+        <button class="back-btn" onclick="goHome()">← Back to Home</button>
+        <div class="container">
+            <div class="dashboard-header">
+                <h2>Restaurant Dashboard</h2>
+                <p>Transform your surplus food into profit and impact</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>📸 Upload Surplus Food</h3>
+                    <p>Quickly upload photos and details of your surplus food with expiry time and quantity.</p>
+                    <button class="btn" onclick="alert('Upload Food feature - Coming Soon!')">Upload Food</button>
+                </div>
+                <div class="feature-card">
+                    <h3>💰 Set Discounted Prices</h3>
+                    <p>Set attractive discount prices and reach customers looking for affordable meals.</p>
+                    <button class="btn" onclick="alert('Price Setting feature - Coming Soon!')">Set Prices</button>
+                </div>
+                <div class="feature-card">
+                    <h3>📊 Track Your Impact</h3>
+                    <p>Monitor how much food you've saved, CO₂ reduced, and revenue generated.</p>
+                    <button class="btn btn-secondary" onclick="alert('Analytics Dashboard - Coming Soon!')">View Analytics</button>
+                </div>
+                <div class="feature-card">
+                    <h3>🎯 Donation Matching</h3>
+                    <p>Connect directly with NGOs and donate your surplus food for CSR credits.</p>
+                    <button class="btn btn-secondary" onclick="alert('Donation Matching - Coming Soon!')">Start Donating</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Dashboard -->
+    <section id="customer-dashboard" class="dashboard">
+        <button class="back-btn" onclick="goHome()">← Back to Home</button>
+        <div class="container">
+            <div class="dashboard-header">
+                <h2>Customer Dashboard</h2>
+                <p>Discover delicious food at amazing prices near you</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>🗺️ Browse Surplus Food</h3>
+                    <p>Find available surplus meals near your location with live updates.</p>
+                    <button class="btn" onclick="showFoodBrowse()">Browse Food</button>
+                </div>
+                <div class="feature-card">
+                    <h3>🛍️ My Orders</h3>
+                    <p>Track your current orders and view order history.</p>
+                    <button class="btn btn-secondary" onclick="showOrderTracking()">Track Orders</button>
+                </div>
+                <div class="feature-card">
+                    <h3>📊 My Impact</h3>
+                    <p>See how much food you've saved and environmental impact created.</p>
+                    <button class="btn btn-secondary" onclick="showCustomerImpact()">View Impact</button>
+                </div>
+                <div class="feature-card">
+                    <h3>⭐ Reviews & Ratings</h3>
+                    <p>Rate food quality and read reviews from other customers.</p>
+                    <button class="btn" onclick="alert('Review System - Coming Soon!')">View Reviews</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Food Browse Screen -->
+    <section id="food-browse" class="dashboard">
+        <button class="back-btn" onclick="backToCustomerDashboard()">← Back</button>
+        <div class="container">
+            <div class="dashboard-header">
+                <h2>🔍 Search Surplus Meals</h2>
+                <div class="search-bar">
+                    <input type="text" placeholder="Search surplus meals..." class="search-input">
+                </div>
+                <div class="filter-tabs">
+                    <button class="filter-btn active" onclick="filterFood('all')">All</button>
+                    <button class="filter-btn" onclick="filterFood('veg')">Veg</button>
+                    <button class="filter-btn" onclick="filterFood('non-veg')">Non-Veg</button>
+                </div>
+            </div>
+            <div class="food-grid">
+                <div class="food-card" onclick="showFoodDetails('meal1')">
+                    <div class="food-image">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200' viewBox='0 0 300 200'%3E%3Crect width='300' height='200' fill='%23ff6b35'/%3E%3Ctext x='150' y='100' font-family='Arial' font-size='16' fill='white' text-anchor='middle' dy='0.3em'%3E🍛 Mixed Veg Curry%3C/text%3E%3C/svg%3E" alt="Mixed Veg Curry">
+                        <div class="food-badge">Veg</div>
+                    </div>
+                    <div class="food-info">
+                        <h3>Spice Garden Restaurant</h3>
+                        <p class="food-name">Mixed Vegetable Curry</p>
+                        <div class="price-row">
+                            <span class="original-price">₹250</span>
+                            <span class="discounted-price">₹60</span>
+                            <span class="discount">76% OFF</span>
+                        </div>
+                        <div class="food-meta">
+                            <span class="expires">⏰ Expires in 2 hrs</span>
+                            <span class="distance">📍 0.8 km</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="food-card" onclick="showFoodDetails('meal2')">
+                    <div class="food-image">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200' viewBox='0 0 300 200'%3E%3Crect width='300' height='200' fill='%23d32f2f'/%3E%3Ctext x='150' y='100' font-family='Arial' font-size='16' fill='white' text-anchor='middle' dy='0.3em'%3E🍗 Chicken Biryani%3C/text%3E%3C/svg%3E" alt="Chicken Biryani">
+                        <div class="food-badge non-veg">Non-Veg</div>
+                    </div>
+                    <div class="food-info">
+                        <h3>Royal Biryani House</h3>
+                        <p class="food-name">Chicken Biryani</p>
+                        <div class="price-row">
+                            <span class="original-price">₹180</span>
+                            <span class="discounted-price">₹45</span>
+                            <span class="discount">75% OFF</span>
+                        </div>
+                        <div class="food-meta">
+                            <span class="expires">⏰ Expires in 1 hr</span>
+                            <span class="distance">📍 1.2 km</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="food-card" onclick="showFoodDetails('meal3')">
+                    <div class="food-image">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200' viewBox='0 0 300 200'%3E%3Crect width='300' height='200' fill='%23388e3c'/%3E%3Ctext x='150' y='100' font-family='Arial' font-size='16' fill='white' text-anchor='middle' dy='0.3em'%3E🥗 Fresh Salad Bowl%3C/text%3E%3C/svg%3E" alt="Fresh Salad">
+                        <div class="food-badge">Veg</div>
+                    </div>
+                    <div class="food-info">
+                        <h3>Green Leaf Cafe</h3>
+                        <p class="food-name">Fresh Garden Salad</p>
+                        <div class="price-row">
+                            <span class="original-price">₹120</span>
+                            <span class="discounted-price">₹30</span>
+                            <span class="discount">75% OFF</span>
+                        </div>
+                        <div class="food-meta">
+                            <span class="expires">⏰ Expires in 3 hrs</span>
+                            <span class="distance">📍 0.5 km</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Food Details Screen -->
+    <section id="food-details" class="dashboard">
+        <button class="back-btn" onclick="backToFoodBrowse()">← Back</button>
+        <div class="container">
+            <div class="food-detail-container">
+                <div class="food-detail-image">
+                    <img id="detail-food-image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23ff6b35'/%3E%3Ctext x='200' y='150' font-family='Arial' font-size='20' fill='white' text-anchor='middle' dy='0.3em'%3E🍛 Delicious Food%3C/text%3E%3C/svg%3E" alt="Food Item">
+                </div>
+                <div class="food-detail-info">
+                    <h2 id="detail-restaurant">Restaurant Name</h2>
+                    <h3 id="detail-food-name">Surplus Meal</h3>
+                    <div class="detail-price-row">
+                        <span id="detail-original" class="original-price">₹250</span>
+                        <span id="detail-discounted" class="discounted-price">₹60</span>
+                    </div>
+                    <div class="detail-options">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="pickup-option">
+                            <span class="checkmark"></span>
+                            Pickup (Save ₹10 delivery fee)
+                        </label>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart()">Add to Cart - ₹60</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Tracking Screen -->
+    <section id="order-tracking" class="dashboard">
+        <button class="back-btn" onclick="backToCustomerDashboard()">← Back</button>
+        <div class="container">
+            <div class="dashboard-header">
+                <h2>📦 Order Tracking</h2>
+            </div>
+            <div class="order-card">
+                <h3>₹60 Surplus Meal</h3>
+                <p class="order-restaurant">From: Spice Garden Restaurant</p>
+                <div class="order-progress">
+                    <div class="progress-step completed">
+                        <div class="step-circle">✓</div>
+                        <span>Order Confirmed</span>
+                    </div>
+                    <div class="progress-step completed">
+                        <div class="step-circle">✓</div>
+                        <span>Food Prepared</span>
+                    </div>
+                    <div class="progress-step active">
+                        <div class="step-circle">●</div>
+                        <span>Ready for Pickup</span>
+                    </div>
+                </div>
+                <div class="order-options">
+                    <label class="checkbox-container">
+                        <input type="checkbox">
+                        <span class="checkmark"></span>
+                        Donate a meal (+₹10)
+                    </label>
+                </div>
+                <div class="order-total">
+                    <strong>Total: ₹70</strong>
+                </div>
+                <button class="pay-btn" onclick="processPayment()">Pay Now</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Impact Screen -->
+    <section id="customer-impact" class="dashboard">
+        <button class="back-btn" onclick="backToCustomerDashboard()">← Back</button>
+        <div class="container">
+            <div class="dashboard-header">
+                <h2>🌱 Your Impact</h2>
+            </div>
+            <div class="impact-stats">
+                <div class="impact-row">
+                    <div class="impact-number">12</div>
+                    <div class="impact-label">Meals Saved</div>
+                    <div class="impact-number">8 kg</div>
+                    <div class="impact-label">Waste Prevented</div>
+                </div>
+                <div class="impact-donation">
+                    <h3>You donated 3 meals this week</h3>
+                    <div class="donation-chart">
+                        <div class="chart-bar" style="height: 20%"></div>
+                        <div class="chart-bar" style="height: 40%"></div>
+                        <div class="chart-bar" style="height: 60%"></div>
+                        <div class="chart-bar" style="height: 80%"></div>
+                        <div class="chart-bar" style="height: 100%"></div>
+                    </div>
+                </div>
+                <div class="environmental-impact">
+                    <h4>Environmental Impact</h4>
+                    <p>🌍 CO₂ Saved: 15 kg</p>
+                    <p>💧 Water Saved: 120 liters</p>
+                    <p>💰 Money Saved: ₹840</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NGO Dashboard -->
+    <section id="ngo-dashboard" class="dashboard">
+        <button class="back-btn" onclick="goHome()">← Back to Home</button>
+        <div class="container">
+            <div class="dashboard-header">
+                <h2>NGO Dashboard</h2>
+                <p>Access free food donations to feed those in need</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>🍽️ Request Food Donations</h3>
+                    <p>Browse available food donations and request what your community needs.</p>
+                    <button class="btn" onclick="alert('Food Request feature - Coming Soon!')">Request Food</button>
+                </div>
+                <div class="feature-card">
+                    <h3>📅 Schedule Pickups</h3>
+                    <p>Coordinate pickup times with restaurants and manage your logistics.</p>
+                    <button class="btn" onclick="alert('Pickup Scheduling - Coming Soon!')">Schedule Pickup</button>
+                </div>
+                <div class="feature-card">
+                    <h3>📈 Impact Reports</h3>
+                    <p>Generate reports showing how many people you've fed and impact created.</p>
+                    <button class="btn btn-secondary" onclick="alert('Impact Reports - Coming Soon!')">Generate Report</button>
+                </div>
+                <div class="feature-card">
+                    <h3>🤝 Partner Network</h3>
+                    <p>Connect with other NGOs and share resources for maximum impact.</p>
+                    <button class="btn btn-secondary" onclick="alert('Partner Network - Coming Soon!')">Join Network</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recycler Dashboard -->
+    <section id="recycler-dashboard" class="dashboard">
+        <button class="back-btn" onclick="goHome()">← Back to Home</button>
+        <div class="container">
+            <div class="dashboard-header">
+                <h2>Recycler Dashboard</h2>
+                <p>Turn food waste into valuable compost and biogas</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>♻️ Waste Collection</h3>
+                    <p>Find restaurants with food waste ready for collection and recycling.</p>
+                    <button class="btn" onclick="alert('Waste Collection feature - Coming Soon!')">Find Waste</button>
+                </div>
+                <div class="feature-card">
+                    <h3>🚛 Schedule Collections</h3>
+                    <p>Plan efficient collection routes and coordinate with restaurants.</p>
+                    <button class="btn" onclick="alert('Route Planning - Coming Soon!')">Plan Routes</button>
+                </div>
+                <div class="feature-card">
+                    <h3>📊 Processing Analytics</h3>
+                    <p>Track the volume of waste processed and environmental impact.</p>
+                    <button class="btn btn-secondary" onclick="alert('Processing Analytics - Coming Soon!')">View Analytics</button>
+                </div>
+                <div class="feature-card">
+                    <h3>💼 Business Growth</h3>
+                    <p>Expand your recycling business with consistent waste supply.</p>
+                    <button class="btn btn-secondary" onclick="alert('Business Growth - Coming Soon!')">Grow Business</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>40%</h3>
+                    <p>Food Wasted Daily in India</p>
+                </div>
+                <div class="stat-item">
+                    <h3>194M</h3>
+                    <p>People Go to Bed Hungry</p>
+                </div>
+                <div class="stat-item">
+                    <h3>68M</h3>
+                    <p>Tonnes of Food Wasted Annually</p>
+                </div>
+                <div class="stat-item">
+                    <h3>100%</h3>
+                    <p>Preventable with FoodConnect</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 FoodConnect. Building a sustainable food chain for India. 🌱</p>
+        </div>
+    </footer>
+
+    <script>
+        function showDashboard(userType) {
+            // Hide all dashboards and sections
+            document.querySelectorAll('.dashboard').forEach(dashboard => {
+                dashboard.classList.remove('active');
+            });
+            
+            // Hide hero section
+            document.getElementById('home').style.display = 'none';
+            document.querySelector('.stats').style.display = 'none';
+            
+            // Show selected dashboard
+            const targetDashboard = document.getElementById(userType + '-dashboard');
+            if (targetDashboard) {
+                targetDashboard.classList.add('active');
+            }
+            
+            // Smooth scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        function goHome() {
+            // Hide all dashboards
+            document.querySelectorAll('.dashboard').forEach(dashboard => {
+                dashboard.classList.remove('active');
+            });
+            
+            // Show hero section and stats
+            document.getElementById('home').style.display = 'flex';
+            document.querySelector('.stats').style.display = 'block';
+            
+            // Smooth scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Customer App Functions
+        function showFoodBrowse() {
+            document.getElementById('customer-dashboard').classList.remove('active');
+            document.getElementById('food-browse').classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function backToCustomerDashboard() {
+            document.querySelectorAll('.dashboard').forEach(dashboard => {
+                dashboard.classList.remove('active');
+            });
+            document.getElementById('customer-dashboard').classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showFoodDetails(mealId) {
+            // Sample data
+            const meals = {
+                meal1: {
+                    restaurant: 'Spice Garden Restaurant',
+                    name: 'Mixed Vegetable Curry',
+                    original: '₹250',
+                    discounted: '₹60',
+                    image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23ff6b35'/%3E%3Ctext x='200' y='150' font-family='Arial' font-size='20' fill='white' text-anchor='middle' dy='0.3em'%3E🍛 Mixed Veg Curry%3C/text%3E%3C/svg%3E"
+                },
+                meal2: {
+                    restaurant: 'Royal Biryani House',
+                    name: 'Chicken Biryani',
+                    original: '₹180',
+                    discounted: '₹45',
+                    image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23d32f2f'/%3E%3Ctext x='200' y='150' font-family='Arial' font-size='20' fill='white' text-anchor='middle' dy='0.3em'%3E🍗 Chicken Biryani%3C/text%3E%3C/svg%3E"
+                },
+                meal3: {
+                    restaurant: 'Green Leaf Cafe',
+                    name: 'Fresh Garden Salad',
+                    original: '₹120',
+                    discounted: '₹30',
+                    image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23388e3c'/%3E%3Ctext x='200' y='150' font-family='Arial' font-size='20' fill='white' text-anchor='middle' dy='0.3em'%3E🥗 Fresh Salad Bowl%3C/text%3E%3C/svg%3E"
+                }
+            };
+
+            const meal = meals[mealId];
+            if (meal) {
+                document.getElementById('detail-restaurant').textContent = meal.restaurant;
+                document.getElementById('detail-food-name').textContent = meal.name;
+                document.getElementById('detail-original').textContent = meal.original;
+                document.getElementById('detail-discounted').textContent = meal.discounted;
+                document.getElementById('detail-food-image').src = meal.image;
+            }
+
+            document.getElementById('food-browse').classList.remove('active');
+            document.getElementById('food-details').classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function backToFoodBrowse() {
+            document.getElementById('food-details').classList.remove('active');
+            document.getElementById('food-browse').classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function addToCart() {
+            const btn = document.querySelector('.add-to-cart-btn');
+            btn.textContent = 'Added to Cart! ✓';
+            btn.style.background = '#4caf50';
+            
+            setTimeout(() => {
+                showOrderTracking();
+            }, 1000);
+        }
+
+        function showOrderTracking() {
+            document.querySelectorAll('.dashboard').forEach(dashboard => {
+                dashboard.classList.remove('active');
+            });
+            document.getElementById('order-tracking').classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showCustomerImpact() {
+            document.querySelectorAll('.dashboard').forEach(dashboard => {
+                dashboard.classList.remove('active');
+            });
+            document.getElementById('customer-impact').classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function processPayment() {
+            const btn = document.querySelector('.pay-btn');
+            btn.textContent = 'Processing...';
+            btn.style.opacity = '0.7';
+            
+            setTimeout(() => {
+                btn.textContent = 'Payment Successful! ✓';
+                btn.style.background = '#4caf50';
+                btn.style.opacity = '1';
+                
+                setTimeout(() => {
+                    alert('🎉 Order Confirmed!\n\nPickup Location: Spice Garden Restaurant\nPickup Time: 30 minutes\n\nThank you for saving food! 🌱');
+                }, 1000);
+            }, 2000);
+        }
+
+        function filterFood(type) {
+            // Update active filter button
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Show filter feedback
+            const filterText = type === 'all' ? 'All Food' : type === 'veg' ? 'Veg Only' : 'Non-Veg Only';
+            
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 120px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: #4caf50;
+                color: white;
+                padding: 10px 20px;
+                border-radius: 20px;
+                font-weight: 600;
+                z-index: 1000;
+            `;
+            notification.textContent = `Showing: ${filterText}`;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 2000);
+        }
+
+        // Add smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add loading animation for buttons
+        document.querySelectorAll('.btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                if (this.onclick && this.onclick.toString().includes('alert')) {
+                    const originalText = this.textContent;
+                    this.textContent = 'Loading...';
+                    this.style.opacity = '0.7';
+                    
+                    setTimeout(() => {
+                        this.textContent = originalText;
+                        this.style.opacity = '1';
+                    }, 1000);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
